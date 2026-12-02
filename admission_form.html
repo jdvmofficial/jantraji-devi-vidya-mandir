@@ -4,34 +4,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admission Form | JDVM Lambhua</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/logo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!--
+      FOR THE 2027-28 SESSION: uncomment these three scripts when the form is switched on again.
+      They are off now so the page loads nothing from Firebase or jsPDF while the form is closed.
+
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    -->
 
     <style>
         :root { --primary: #8B0000; --accent: #FF3E3E; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
-        
+
         .form-container { max-width: 850px; margin: auto; background: var(--card); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-top: 8px solid var(--primary); }
-        
+
         .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 20px; }
         .header h1 { margin: 0; color: var(--primary); font-size: 28px; font-weight: 800; }
         .header p { margin: 5px 0; opacity: 0.8; font-weight: 600; }
 
+        /* ===== NOTICE (shown while the form is closed) ===== */
+        .closed-notice { background: #fff7f0; border-left: 6px solid #ff7a00; border-radius: 10px; padding: 24px 26px; }
+        .closed-notice h2 { margin: 0 0 10px; font-size: 22px; color: var(--primary); }
+        .closed-notice p { margin: 0 0 12px; line-height: 1.7; font-size: 16px; }
+        .closed-notice .contact { font-size: 15px; color: #475569; }
+        .closed-notice a.tel { color: var(--primary); font-weight: 700; text-decoration: none; }
+        .back-btn { display: inline-block; margin-top: 8px; padding: 13px 26px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; border-radius: 10px; }
+        .back-btn:hover { background: #6d0000; }
+
+        /* ===== FORM STYLES (kept for the next session) ===== */
         .section-title { background: #f1f5f9; padding: 10px 15px; border-radius: 8px; margin: 25px 0 15px 0; font-weight: 700; color: var(--primary); display: flex; align-items: center; }
-        
+
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .form-container { padding: 26px 20px; } }
 
         label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 700; color: #475569; }
         input, select, textarea { width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; box-sizing: border-box; }
         input:focus { border-color: var(--primary); outline: none; background: #fffcfc; }
 
         .fee-info { background: #fff1f1; border: 1px dashed var(--primary); padding: 15px; border-radius: 10px; margin: 20px 0; text-align: center; }
-        
+
         .submit-btn { width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.3s; margin-top: 20px; }
         .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
 
@@ -52,10 +69,26 @@
     <div class="header">
         <h1>JANTRAJI DEVI VIDYA MANDIR</h1>
         <p>LAMBHUA, SULTANPUR, UTTAR PRADESH</p>
-        <small>Registration for Academic Session 2026-27</small>
+        <small>Online Admission Form</small>
     </div>
 
-    <form id="admissionForm">
+    <!-- NOTICE: visible to everyone while the form is closed -->
+    <div class="closed-notice" id="closedNotice" role="note">
+        <h2>The online admission form is not available</h2>
+        <p>Our online admission form is closed for now. It will be available again in the next academic session, <strong>2027–28</strong>.</p>
+        <p class="contact">For admission enquiries, please visit the school office on Diyra Road, Near B.S.P Office, Gosayika Purwa, Lambhua, Sultanpur, 222302, or call <a class="tel" href="tel:+919838916565">+91 98389 16565</a>.</p>
+        <a class="back-btn" href="./index.html">Back to home</a>
+    </div>
+
+    <!--
+      THE FORM IS HIDDEN, NOT DELETED. To switch it on for 2027-28:
+        1. Remove the word "hidden" from the <form> tag below.
+        2. Delete (or hide) the "closedNotice" block above.
+        3. Uncomment the four <script> tags in the <head>.
+        4. Set FORM_OPEN = true in the script at the bottom and add your new Firebase settings.
+        5. Update the "Registration for Academic Session" line if needed.
+    -->
+    <form id="admissionForm" hidden>
         <div class="section-title">1. Student Details</div>
         <div class="grid">
             <div>
@@ -118,17 +151,26 @@
 </div>
 
 <script>
+    // Keep this false while the form is closed. Set to true for the 2027-28 session.
+    const FORM_OPEN = false;
+
     // --- Firebase Config ---
+    // REMOVED for safety. Add your NEW settings here for the next session.
+    // Do not paste real keys into a public GitHub repo without locking down your database rules first.
     const firebaseConfig = {
-        apiKey: "AIzaSyClB9tZ1ClSyTa27rqDy-TtXSXFKOygy4k",
-        authDomain: "academix-d221e.firebaseapp.com",
-        projectId: "academix-d221e",
-        storageBucket: "academix-d221e.firebasestorage.app",
-        messagingSenderId: "285941718942",
-        appId: "1:285941718942:web:57b3bbd7773c02a511808f"
+        apiKey: "YOUR_NEW_API_KEY",
+        authDomain: "YOUR_PROJECT.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT.firebasestorage.app",
+        messagingSenderId: "YOUR_SENDER_ID",
+        appId: "YOUR_APP_ID"
     };
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
+
+    let db = null;
+    if (FORM_OPEN) {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+    }
 
     // --- Image Compression Logic ---
     async function compressImage(file, maxWidth = 400, quality = 0.7) {
@@ -153,6 +195,7 @@
 
     document.getElementById('admissionForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (!FORM_OPEN) return; // form is closed
         const btn = document.getElementById('submitBtn');
         btn.innerText = "Processing... Please wait";
         btn.disabled = true;
@@ -162,7 +205,7 @@
             const aadharFile = document.getElementById('aadharInput').files[0];
 
             // Compress to stay under 1MB Firestore limit
-            const compressedPhoto = await compressImage(photoFile, 300, 0.7); 
+            const compressedPhoto = await compressImage(photoFile, 300, 0.7);
             const compressedAadhar = await compressImage(aadharFile, 600, 0.6); // Aadhar wide hota hai
 
             const formData = {
@@ -210,12 +253,12 @@
         doc.text("JANTRAJI DEVI VIDYA MANDIR", 105, 18, { align: "center" });
         doc.setFontSize(10);
         doc.text("LAMBHUA, SULTANPUR, UTTAR PRADESH", 105, 26, { align: "center" });
-        doc.text("Academic Session 2026-27 | Admission Registration Slip", 105, 32, { align: "center" });
+        doc.text("Academic Session 2027-28 | Admission Registration Slip", 105, 32, { align: "center" });
 
         // 1. Student Photo (Top Right)
         if (data.photo) {
             doc.setDrawColor(139, 0, 0);
-            doc.rect(160, 45, 35, 45); 
+            doc.rect(160, 45, 35, 45);
             doc.addImage(data.photo, 'JPEG', 161, 46, 33, 43);
         }
 
@@ -223,7 +266,7 @@
         doc.setTextColor(0, 0, 0);
         doc.setFontSize(14);
         doc.text("STUDENT INFORMATION", 20, 55);
-        
+
         const tableData = [
             ["Applicant Name", data.name.toUpperCase()],
             ["Date of Birth", data.dob],
@@ -249,7 +292,7 @@
         const currentY = doc.lastAutoTable.finalY + 10;
         doc.setFont("helvetica", "bold");
         doc.text("UPLOADED AADHAR PREVIEW:", 20, currentY);
-        
+
         if (data.aadharImg) {
             // Aadhar Card ko thoda bada aur wide dikhane ke liye
             doc.setDrawColor(200);
@@ -262,7 +305,7 @@
         doc.setFontSize(10);
         doc.line(20, footerY + 10, 70, footerY + 10);
         doc.text("Parent Signature", 20, footerY + 16);
-        
+
         doc.line(140, footerY + 10, 190, footerY + 10);
         doc.text("Principal / Office", 140, footerY + 16);
 
