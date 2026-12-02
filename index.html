@@ -172,6 +172,81 @@ footer p { margin: 4px 0; }
 footer a { color: var(--orange); font-weight: 600; text-decoration: none; }
 footer a:hover { color: var(--sky); text-decoration: underline; }
 
+
+/* ===== HIDDEN NAV ITEMS ===== */
+.nav-links a[hidden] { display: none !important; }
+
+/* ===== PC FOOTER (hidden on mobile, mobile keeps the simple footer) ===== */
+.footer-pc { display: none; }
+
+dialog.suggest {
+  border: 0; padding: 0; border-radius: 14px; width: calc(100% - 32px); max-width: 460px;
+  color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
+.suggest-body { padding: 26px 26px 24px; border-top: 6px solid var(--orange); }
+.suggest-body h2 { margin: 0 0 6px; font-size: 22px; }
+.suggest-body p { margin: 0 0 14px; color: #55606b; font-size: 14px; }
+.suggest-msg {
+  background: var(--soft); border-left: 4px solid var(--sky); border-radius: 6px;
+  padding: 10px 12px; font-size: 13px; margin-bottom: 16px; word-break: break-word;
+}
+.suggest-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sbtn {
+  font: inherit; font-weight: 600; font-size: 14px; text-align: center; text-decoration: none;
+  padding: 11px 10px; border-radius: 8px; cursor: pointer;
+  border: 2px solid var(--black); background: var(--white); color: var(--black);
+}
+.sbtn:hover { background: var(--black); color: var(--white); }
+.sbtn.primary { background: var(--blue); border-color: var(--blue); color: var(--white); }
+.sbtn.primary:hover { background: #0f45ab; border-color: #0f45ab; }
+.suggest-close {
+  display: block; margin: 16px auto 0; background: none; border: 0; cursor: pointer;
+  font: inherit; font-size: 14px; color: var(--red); font-weight: 600;
+}
+
+@media (min-width: 1024px) {
+  footer { padding: 0; margin-top: 60px; text-align: left; font-size: 14px; }
+  .footer-simple { display: none; }
+  .footer-pc { display: block; max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  .f-top {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 56px;
+    padding: 48px 0 40px; border-bottom: 1px solid rgba(255,255,255,.14);
+  }
+  .f-top h3 { margin: 0 0 14px; font-size: 16px; font-weight: 700; color: var(--white); }
+  .f-top address { font-style: normal; line-height: 1.7; }
+  .f-top address p { margin: 0 0 10px; }
+  .f-top address small { display: block; color: #8d98a3; font-size: 12px; }
+  .f-top ul { list-style: none; margin: 0; padding: 0; }
+  .f-top li { margin-bottom: 8px; }
+  .f-top a { color: #cfd6dd; text-decoration: none; }
+  .f-top a:hover { color: var(--sky); text-decoration: underline; }
+  .f-links { columns: 2; column-gap: 28px; }
+  .f-suggest {
+    margin-top: 18px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+    background: var(--red); color: var(--white); border: 0; border-radius: 8px; padding: 11px 18px;
+  }
+  .f-suggest:hover { background: var(--orange); color: var(--black); }
+
+  .f-bottom {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: end;
+    gap: 24px; padding: 26px 0 30px;
+  }
+  .f-brand { display: flex; align-items: center; gap: 14px; }
+  .f-brand img { width: 64px; height: 64px; background: var(--white); border-radius: 50%; padding: 4px; border: 2px solid var(--orange); }
+  .f-brand strong { display: block; font-size: 14px; color: var(--white); line-height: 1.35; max-width: 300px; }
+  .f-brand span { display: block; font-size: 13px; color: var(--orange); font-weight: 600; margin-top: 2px; }
+  .f-copy { margin: 0; text-align: center; font-size: 13px; }
+  .f-credit { justify-self: end; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .f-credit p { margin: 0; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  .f-credit .powered { display: flex; align-items: center; gap: 8px; color: var(--white); font-weight: 600; text-decoration: none; font-size: 13px; }
+  .f-credit .powered img { width: 28px; height: 28px; border-radius: 7px; }
+  .f-credit .powered:hover { color: var(--sky); }
+  .f-credit .sns { height: 26px; width: auto; background: var(--white); border-radius: 5px; padding: 2px 5px; }
+  .f-credit a.support { color: var(--orange); font-weight: 600; }
+}
+
 /* ===== RESPONSIVE ===== */
 @media (min-width: 1024px) {
   .navbar { flex-direction: row; justify-content: space-between; padding: 14px 48px; }
@@ -200,7 +275,8 @@ footer a:hover { color: var(--sky); text-decoration: underline; }
   <div class="nav-brand">J.D.V.M. <span>LAMBHUA</span></div>
   <div class="nav-links">
     <a href="./index.html">Home</a>
-    <a href="./student-login.html">ACADEMIX</a>
+    <!-- ACADEMIX is hidden for now. Remove the word "hidden" below to show it again. -->
+    <a href="./student-login.html" hidden>ACADEMIX</a>
     <a href="./mangement.html">Management</a>
     <a href="./enroll.html" class="cta">Enroll Now</a>
     <a href="./paymentstructure.html">Pay Online</a>
@@ -235,7 +311,7 @@ footer a:hover { color: var(--sky); text-decoration: underline; }
   <div class="image-row">
     <img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0020.jpg" alt="School building and students">
     <!-- Rename your file to admission-flyer.jpg (no spaces) and upload it next to index.html -->
-    <img src="https://github.com/jdvmofficial/jantraji-devi-vidya-mandir/blob/main/Copy%20of%20Light%20Blue%20and%20Brown%20Playful%20School%20Admission%20Flyer.jpg?raw=true" alt="Admission flyer for 2026–27">
+    <img src="admission-flyer.jpg" alt="Admission flyer for 2026–27">
   </div>
 
   <h2 class="section-title">Life at J.D.V.M.</h2>
@@ -250,9 +326,86 @@ footer a:hover { color: var(--sky); text-decoration: underline; }
 </main>
 
 <footer>
-  <p>&copy; 2026 Jantraji Devi Vidya Mandir. All rights reserved.</p>
-  <p>&copy; 2026 Somesh Nova Studios. All rights reserved. &middot; <a href="https://someshnovastudios.in" target="_blank" rel="noopener">Site support</a></p>
+  <!-- Mobile footer (unchanged) -->
+  <div class="footer-simple">
+    <p>&copy; 2026 Jantraji Devi Vidya Mandir. All rights reserved.</p>
+    <p>&copy; 2026 Somesh Nova Studios. All rights reserved. &middot; <a href="https://someshnovastudios.in" target="_blank" rel="noopener">Site support</a></p>
+  </div>
+
+  <!-- PC footer -->
+  <div class="footer-pc">
+    <div class="f-top">
+      <section aria-labelledby="f-visit">
+        <h3 id="f-visit">Visit or call us</h3>
+        <address>
+          <p>Diyra Road, Near B.S.P Office, Gosayika Purwa,<br>Lambhua, Sultanpur, 222302</p>
+          <p>Vice Principal Ganesh Chandra Pandey<br><a href="tel:+919838916565">+91 98389 16565</a></p>
+          <p>Manager Dr. Lal Ji Pandey<br><a href="tel:+919450216047">+91 94502 16047</a></p>
+          <p><a href="mailto:ganesh8522@gmail.com">ganesh8522@gmail.com</a></p>
+        </address>
+      </section>
+
+      <nav aria-labelledby="f-explore">
+        <h3 id="f-explore">Explore</h3>
+        <ul class="f-links">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./about.html">About us</a></li>
+          <li><a href="./mangement.html">Management</a></li>
+          <li><a href="./events.html">Events</a></li>
+          <li><a href="./gallery.html">Gallery</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="f-admission">
+        <h3 id="f-admission">Admissions and fees</h3>
+        <ul>
+          <li><a href="./enroll.html">Enroll for 2026–27</a></li>
+          <li><a href="./paymentstructure.html">Pay fees online</a></li>
+        </ul>
+        <button type="button" class="f-suggest" id="suggestBtn">Suggest our school to others</button>
+      </section>
+    </div>
+
+    <div class="f-bottom">
+      <div class="f-brand">
+        <img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/logo.png" alt="J.D.V.M. logo">
+        <div>
+          <strong>Jantraji Devi Vidya Mandir Junior High School Lambhua</strong>
+          <span>J.D.V.M. Lambhua</span>
+        </div>
+      </div>
+
+      <p class="f-copy">&copy; 2026 Jantraji Devi Vidya Mandir. All rights reserved.</p>
+
+      <div class="f-credit">
+        <a class="powered" href="https://www.someshnovastudios.in/products/academix-2" target="_blank" rel="noopener">
+          <img src="academix2-logo.png" alt="">
+          <span>Powered by ACADEMIX 2</span>
+        </a>
+        <p>
+          <img class="sns" src="sns-logo.png" alt="Somesh Nova Studios logo">
+          <span>&copy; 2026 Somesh Nova Studios. All rights reserved. &middot; <a class="support" href="https://someshnovastudios.in" target="_blank" rel="noopener">Site support</a></span>
+        </p>
+      </div>
+    </div>
+  </div>
 </footer>
+
+<dialog class="suggest" id="suggestDialog" aria-labelledby="suggestTitle">
+  <div class="suggest-body">
+    <h2 id="suggestTitle">Suggest our school</h2>
+    <p>Know a family looking for a school? Send them this message.</p>
+    <div class="suggest-msg" id="suggestMsg"></div>
+    <div class="suggest-actions">
+      <a class="sbtn primary" id="shareWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button type="button" class="sbtn" id="shareCopy">Copy message</button>
+      <a class="sbtn" id="shareMail" href="#">Send by email</a>
+      <button type="button" class="sbtn" id="shareNative" hidden>More options</button>
+    </div>
+    <button type="button" class="suggest-close" id="suggestClose">Close</button>
+  </div>
+</dialog>
 
 <script>
 (function () {
@@ -282,6 +435,42 @@ footer a:hover { color: var(--sky); text-decoration: underline; }
 
   show(0);
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+})();
+
+(function () {
+  var dlg = document.getElementById('suggestDialog');
+  var openBtn = document.getElementById('suggestBtn');
+  if (!dlg || !openBtn) return;
+
+  var url = location.href.split('#')[0];
+  var text = 'Admissions are open for 2026–27 (Nursery to Class 8) at Jantraji Devi Vidya Mandir Junior High School, Lambhua, Sultanpur. Details: ' + url;
+
+  document.getElementById('suggestMsg').textContent = text;
+  document.getElementById('shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  document.getElementById('shareMail').href = 'mailto:?subject=' + encodeURIComponent('A good school for your child') + '&body=' + encodeURIComponent(text);
+
+  var copyBtn = document.getElementById('shareCopy');
+  copyBtn.addEventListener('click', function () {
+    function done() { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy message'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    } else {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(t);
+    }
+  });
+
+  var nativeBtn = document.getElementById('shareNative');
+  if (navigator.share) {
+    nativeBtn.hidden = false;
+    nativeBtn.addEventListener('click', function () {
+      navigator.share({ title: 'Jantraji Devi Vidya Mandir', text: text, url: url }).catch(function () {});
+    });
+  }
+
+  openBtn.addEventListener('click', function () { dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); });
+  document.getElementById('suggestClose').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 </script>
 
