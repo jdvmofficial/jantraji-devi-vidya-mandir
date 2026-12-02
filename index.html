@@ -7,7 +7,8 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 
 <style>
 :root {
@@ -21,7 +22,7 @@
   --soft: #f3f8fd;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
@@ -30,6 +31,7 @@ body {
   background: var(--soft);
   padding-top: 42px; /* height of the notice bar */
 }
+img { max-width: 100%; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 
 /* ===== NOTICE BAR ===== */
@@ -41,7 +43,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
   display: flex; align-items: center;
 }
 .notice-text {
-  white-space: nowrap; display: inline-block;
+  white-space: nowrap; display: inline-block; will-change: transform;
   animation: scrollNotice 28s linear infinite;
 }
 .notice-bar:hover .notice-text { animation-play-state: paused; }
@@ -58,7 +60,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
   padding: 14px 16px;
   border-bottom: 4px solid var(--orange);
 }
-.nav-brand { font-size: 20px; font-weight: 800; letter-spacing: .5px; }
+.nav-brand { font-size: 20px; font-weight: 700; letter-spacing: .5px; }
 .nav-brand span { color: var(--orange); }
 .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .nav-links a {
@@ -70,6 +72,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .nav-links a:hover { background: var(--sky); color: var(--black); border-color: var(--sky); }
 .nav-links a.cta { background: var(--red); border-color: var(--red); font-weight: 600; }
 .nav-links a.cta:hover { background: var(--orange); border-color: var(--orange); color: var(--black); }
+.nav-links a[hidden] { display: none !important; }
+
+/* version tag: plain white text in the top-right corner of the navbar */
+.nav-version {
+  position: absolute; top: 5px; right: 12px;
+  color: var(--white); opacity: .7; font-size: 11px; line-height: 1.4;
+  text-decoration: none; padding: 4px 2px;
+}
+.nav-version:hover, .nav-version:focus-visible { opacity: 1; text-decoration: underline; }
 
 /* ===== HERO ===== */
 .hero {
@@ -89,7 +100,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
   border: 4px solid var(--orange);
 }
 .hero h1 {
-  margin: 0; font-size: clamp(28px, 6vw, 54px); line-height: 1.1; font-weight: 800;
+  margin: 0; font-size: clamp(28px, 6vw, 54px); line-height: 1.1; font-weight: 700;
   text-transform: uppercase;
 }
 .hero p { margin: 0; max-width: 560px; font-size: clamp(15px, 2.4vw, 18px); color: #d5e6f7; }
@@ -103,6 +114,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .btn-red:hover { background: #c42a1b; }
 .btn-ghost { border: 2px solid var(--sky); color: var(--sky); }
 .btn-ghost:hover { background: var(--sky); color: var(--black); }
+.btn-line { border: 2px solid var(--black); color: var(--black); }
+.btn-line:hover { background: var(--black); color: var(--white); }
 
 /* ===== HIGHLIGHT STRIP (flat, no cards) ===== */
 .highlights {
@@ -117,13 +130,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .highlight span { font-size: 14px; color: #55606b; }
 
 /* ===== CONTENT ===== */
-.content-container { max-width: 1100px; margin: 36px auto; padding: 0 15px; }
+.content-container { max-width: 1100px; margin: 36px auto; padding: 0 15px; overflow-x: clip; }
 .section-title {
   font-size: clamp(22px, 4vw, 30px); font-weight: 700; margin: 0 0 18px;
   padding-left: 14px; border-left: 6px solid var(--orange);
 }
-/* ===== ALTERNATING FEATURE ROWS (no cards) ===== */
-.content-container { overflow-x: clip; }
+
+/* ===== ALTERNATING FEATURE ROWS ===== */
 .feature {
   display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
   margin: 0 0 90px;
@@ -140,28 +153,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .feature-text p { margin: 0 0 14px; font-size: 17px; max-width: 52ch; color: #2b2f36; }
 .feature-text .motto { font-weight: 600; color: var(--blue); }
 .feature-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-.btn-line { border: 2px solid var(--black); color: var(--black); }
-.btn-line:hover { background: var(--black); color: var(--white); }
 
-/* shuffle-in: media and text enter from opposite sides, once */
+/* shuffle-in: media and text enter from opposite sides, once (transform + opacity only) */
 .js .feature .feature-media, .js .feature .feature-text {
-  opacity: 0; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
+  opacity: 0; transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1);
 }
 .js .feature .feature-media { transform: translateX(-70px); }
-.js .feature .feature-text  { transform: translateX(70px); transition-delay: .12s; }
+.js .feature .feature-text  { transform: translateX(70px); transition-delay: .1s; }
 .js .feature.reverse .feature-media { transform: translateX(70px); }
 .js .feature.reverse .feature-text  { transform: translateX(-70px); }
 .js .feature.in .feature-media, .js .feature.in .feature-text { opacity: 1; transform: none; }
-
-@media (max-width: 860px) {
-  .feature { grid-template-columns: 1fr; gap: 34px; margin-bottom: 64px; }
-  .feature.reverse .feature-media { order: 0; }
-  .feature-media::before, .feature.reverse .feature-media::before { inset: 12px -12px -12px 12px; }
-  .feature.reverse .feature-media::before { inset: 12px 12px -12px -12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .js .feature .feature-media, .js .feature .feature-text { opacity: 1; transform: none !important; transition: none; }
-}
 
 /* ===== SLIDESHOW ===== */
 .slideshow {
@@ -185,25 +186,45 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
   width: 12px; height: 12px; margin: 0 5px; padding: 0; border: 0;
   background: #b9c4d0; border-radius: 50%; cursor: pointer;
 }
-.dot.active { background: var(--red); transform: scale(1.25); }
+.dot.active { background: var(--red); }
 
-/* ===== FOOTER ===== */
+/* ===== FOOTER (one markup, mobile first) ===== */
 footer {
-  background: var(--black); color: #cfd6dd; text-align: center;
-  padding: 28px 15px; font-size: 14px; margin-top: 50px;
-  border-top: 4px solid var(--sky);
+  background: var(--black); color: #cfd6dd; font-size: 14px;
+  margin-top: 56px; border-top: 4px solid var(--sky);
 }
-footer p { margin: 4px 0; }
-footer a { color: var(--orange); font-weight: 600; text-decoration: none; }
-footer a:hover { color: var(--sky); text-decoration: underline; }
+.f-wrap { max-width: 1200px; margin: 0 auto; padding: 34px 20px 26px; }
+.f-top { display: grid; gap: 28px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,.14); }
+.f-top h3 { margin: 0 0 12px; font-size: 16px; font-weight: 700; color: var(--white); }
+.f-top address { font-style: normal; line-height: 1.7; }
+.f-top address p { margin: 0 0 10px; }
+.f-top ul { list-style: none; margin: 0; padding: 0; }
+.f-top li { margin-bottom: 8px; }
+.f-top a { color: #cfd6dd; text-decoration: none; }
+.f-top a:hover { color: var(--sky); text-decoration: underline; }
+.f-links { columns: 2; column-gap: 24px; }
+.f-suggest {
+  width: 100%; margin-top: 16px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+  background: var(--red); color: var(--white); border: 0; border-radius: 8px; padding: 12px 18px;
+}
+.f-suggest:hover { background: var(--orange); color: var(--black); }
 
+.f-bottom { display: flex; flex-direction: column; gap: 22px; padding-top: 24px; }
+.f-brand { display: flex; align-items: center; gap: 14px; }
+.f-brand img { width: 60px; height: 60px; flex-shrink: 0; background: var(--white); border-radius: 50%; padding: 4px; border: 2px solid var(--orange); }
+.f-brand strong { display: block; font-size: 14px; color: var(--white); line-height: 1.35; max-width: 300px; }
+.f-brand span { display: block; font-size: 13px; color: var(--orange); font-weight: 600; margin-top: 2px; }
+.f-copy { order: 3; margin: 0; text-align: center; font-size: 13px; }
+.f-credit { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.f-credit p { margin: 0; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+.f-credit .powered { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 600; text-decoration: none; font-size: 13px; }
+.f-credit .powered img { width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0; }
+.f-credit .powered:hover { color: var(--sky); }
+.f-credit .sns { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+.f-credit a.support { color: var(--orange); font-weight: 600; text-decoration: none; }
+.f-credit a.support:hover { color: var(--sky); text-decoration: underline; }
 
-/* ===== HIDDEN NAV ITEMS ===== */
-.nav-links a[hidden] { display: none !important; }
-
-/* ===== PC FOOTER (hidden on mobile, mobile keeps the simple footer) ===== */
-.footer-pc { display: none; }
-
+/* ===== SUGGEST DIALOG ===== */
 dialog.suggest {
   border: 0; padding: 0; border-radius: 14px; width: calc(100% - 32px); max-width: 460px;
   color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.45);
@@ -230,63 +251,43 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
   font: inherit; font-size: 14px; color: var(--red); font-weight: 600;
 }
 
+/* ===== PC ===== */
 @media (min-width: 1024px) {
-  footer { padding: 0; margin-top: 60px; text-align: left; font-size: 14px; }
-  .footer-simple { display: none; }
-  .footer-pc { display: block; max-width: 1200px; margin: 0 auto; padding: 0 48px; }
-
-  .f-top {
-    display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 56px;
-    padding: 48px 0 40px; border-bottom: 1px solid rgba(255,255,255,.14);
-  }
-  .f-top h3 { margin: 0 0 14px; font-size: 16px; font-weight: 700; color: var(--white); }
-  .f-top address { font-style: normal; line-height: 1.7; }
-  .f-top address p { margin: 0 0 10px; }
-  .f-top address small { display: block; color: #8d98a3; font-size: 12px; }
-  .f-top ul { list-style: none; margin: 0; padding: 0; }
-  .f-top li { margin-bottom: 8px; }
-  .f-top a { color: #cfd6dd; text-decoration: none; }
-  .f-top a:hover { color: var(--sky); text-decoration: underline; }
-  .f-links { columns: 2; column-gap: 28px; }
-  .f-suggest {
-    margin-top: 18px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
-    background: var(--red); color: var(--white); border: 0; border-radius: 8px; padding: 11px 18px;
-  }
-  .f-suggest:hover { background: var(--orange); color: var(--black); }
-
-  .f-bottom {
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: end;
-    gap: 24px; padding: 26px 0 30px;
-  }
-  .f-brand { display: flex; align-items: center; gap: 14px; }
-  .f-brand img { width: 64px; height: 64px; background: var(--white); border-radius: 50%; padding: 4px; border: 2px solid var(--orange); }
-  .f-brand strong { display: block; font-size: 14px; color: var(--white); line-height: 1.35; max-width: 300px; }
-  .f-brand span { display: block; font-size: 13px; color: var(--orange); font-weight: 600; margin-top: 2px; }
-  .f-copy { margin: 0; text-align: center; font-size: 13px; }
-  .f-credit { justify-self: end; text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
-  .f-credit p { margin: 0; font-size: 13px; display: flex; align-items: center; gap: 10px; }
-  .f-credit .powered { display: flex; align-items: center; gap: 10px; color: var(--white); font-weight: 600; text-decoration: none; font-size: 13px; }
-  .f-credit .powered img { width: 40px; height: 40px; border-radius: 9px; flex-shrink: 0; }
-  .f-credit .powered:hover { color: var(--sky); }
-  .f-credit .sns { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
-  .f-credit a.support { color: var(--orange); font-weight: 600; }
+  .navbar { flex-direction: row; justify-content: space-between; padding: 14px 80px 14px 48px; }
+  .f-wrap { padding: 0 48px; }
+  .f-top { grid-template-columns: 1.4fr 1fr 1fr; gap: 56px; padding: 48px 0 40px; }
+  .f-suggest { width: auto; }
+  .f-bottom { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px; padding: 26px 0 30px; }
+  .f-copy { order: 0; }
+  .f-credit { justify-self: end; }
 }
 
-/* ===== RESPONSIVE ===== */
-@media (min-width: 1024px) {
-  .navbar { flex-direction: row; justify-content: space-between; padding: 14px 48px; }
+/* ===== MOBILE / TABLET ===== */
+@media (max-width: 860px) {
+  .feature { grid-template-columns: 1fr; gap: 34px; margin-bottom: 64px; }
+  .feature.reverse .feature-media { order: 0; }
+  .feature-media::before { inset: 12px -12px -12px 12px; }
+  .feature.reverse .feature-media::before { inset: 12px 12px -12px -12px; }
+  .js .feature .feature-media { transform: translateX(-30px); }
+  .js .feature .feature-text  { transform: translateX(30px); }
+  .js .feature.reverse .feature-media { transform: translateX(30px); }
+  .js .feature.reverse .feature-text  { transform: translateX(-30px); }
 }
 @media (max-width: 768px) {
   .nav-links { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
   .nav-links a { font-size: 12px; padding: 9px 4px; text-align: center; }
+  .hero { padding: 40px 20px 52px; }
+  .hero img.logo { width: 104px; }
+  .highlights { padding-top: 30px; }
+  .feature-text p { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .notice-text { animation: none; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
+  .js .feature .feature-media, .js .feature .feature-text { opacity: 1; transform: none !important; transition: none; }
 }
 </style>
-<script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
@@ -311,11 +312,12 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
     <a href="./gallery.html">Gallery</a>
     <a href="./contact.html">Contact</a>
   </div>
+  <a class="nav-version" href="./notice.html" aria-label="Version 1.0.73. Read the notice from Somesh Nova Studios">v-1.0.73</a>
 </nav>
 
 <header class="hero">
   <div class="hero-inner">
-    <img class="logo" src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/logo.png" alt="Jantraji Devi Vidya Mandir logo">
+    <img class="logo" src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/logo.png" alt="Jantraji Devi Vidya Mandir logo" width="130" height="130" fetchpriority="high" decoding="async">
     <h1>Jantraji Devi Vidya Mandir</h1>
     <p>Admissions are open for 2026–27, from Nursery to Class 8. Seats are limited.</p>
     <div class="hero-actions">
@@ -335,7 +337,7 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
 <main class="content-container">
   <section class="feature">
     <div class="feature-media">
-      <img class="crop" src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0020.jpg" alt="Main gate of Jantraji Devi Vidya Mandir, Lambhua">
+      <img class="crop" src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0020.jpg" alt="Main gate of Jantraji Devi Vidya Mandir, Lambhua" loading="lazy" decoding="async">
     </div>
     <div class="feature-text">
       <h2 class="section-title">Our school</h2>
@@ -349,7 +351,7 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
 
   <section class="feature reverse">
     <div class="feature-media">
-      <img src="https://github.com/jdvmofficial/jantraji-devi-vidya-mandir/blob/main/Copy%20of%20Light%20Blue%20and%20Brown%20Playful%20School%20Admission%20Flyer.jpg?raw=true" alt="Admission open 2026–27 flyer">
+      <img src="https://github.com/jdvmofficial/jantraji-devi-vidya-mandir/blob/main/Copy%20of%20Light%20Blue%20and%20Brown%20Playful%20School%20Admission%20Flyer.jpg?raw=true" alt="Admission open 2026–27 flyer" loading="lazy" decoding="async">
     </div>
     <div class="feature-text">
       <h2 class="section-title">Admissions open 2026–27</h2>
@@ -363,9 +365,9 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
 
   <h2 class="section-title">Life at J.D.V.M.</h2>
   <div class="slideshow" aria-roledescription="carousel" aria-label="School photos">
-    <div class="slide"><img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0032.jpg" alt="School activity photo 1" loading="lazy"></div>
-    <div class="slide"><img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0040.jpg" alt="School activity photo 2" loading="lazy"></div>
-    <div class="slide"><img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0019.jpg" alt="School activity photo 3" loading="lazy"></div>
+    <div class="slide"><img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0032.jpg" alt="School activity photo 1" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0040.jpg" alt="School activity photo 2" loading="lazy" decoding="async"></div>
+    <div class="slide"><img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0019.jpg" alt="School activity photo 3" loading="lazy" decoding="async"></div>
     <button class="slide-btn prev" type="button" aria-label="Previous photo">&#10094;</button>
     <button class="slide-btn next" type="button" aria-label="Next photo">&#10095;</button>
   </div>
@@ -373,14 +375,7 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
 </main>
 
 <footer>
-  <!-- Mobile footer (unchanged) -->
-  <div class="footer-simple">
-    <p>&copy; 2026 Jantraji Devi Vidya Mandir. All rights reserved.</p>
-    <p>&copy; 2026 Somesh Nova Studios. All rights reserved. &middot; <a href="https://someshnovastudios.in" target="_blank" rel="noopener">Site support</a></p>
-  </div>
-
-  <!-- PC footer -->
-  <div class="footer-pc">
+  <div class="f-wrap">
     <div class="f-top">
       <section aria-labelledby="f-visit">
         <h3 id="f-visit">Visit or call us</h3>
@@ -416,7 +411,7 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
 
     <div class="f-bottom">
       <div class="f-brand">
-        <img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/logo.png" alt="J.D.V.M. logo">
+        <img src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/logo.png" alt="J.D.V.M. logo" width="60" height="60" loading="lazy" decoding="async">
         <div>
           <strong>Jantraji Devi Vidya Mandir Junior High School Lambhua</strong>
           <span>J.D.V.M. Lambhua</span>
@@ -427,11 +422,11 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
 
       <div class="f-credit">
         <a class="powered" href="https://www.someshnovastudios.in/products/academix-2" target="_blank" rel="noopener">
-          <img src="https://github.com/jdvmofficial/jantraji-devi-vidya-mandir/blob/main/academix2-logo.png?raw=true" alt="">
+          <img src="https://github.com/jdvmofficial/jantraji-devi-vidya-mandir/blob/main/academix2-logo.png?raw=true" alt="" width="40" height="40" loading="lazy" decoding="async">
           <span>Powered by ACADEMIX 2</span>
         </a>
         <p>
-          <img class="sns" src="https://github.com/jdvmofficial/jantraji-devi-vidya-mandir/blob/main/sns-logo.png?raw=true" alt="Somesh Nova Studios logo">
+          <img class="sns" src="https://github.com/jdvmofficial/jantraji-devi-vidya-mandir/blob/main/sns-logo.png?raw=true" alt="Somesh Nova Studios logo" width="40" height="40" loading="lazy" decoding="async">
           <span>&copy; 2026 Somesh Nova Studios.<br>All rights reserved. &middot; <a class="support" href="https://someshnovastudios.in" target="_blank" rel="noopener">Site support</a></span>
         </p>
       </div>
@@ -455,35 +450,63 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
 </dialog>
 
 <script>
+/* Slideshow: runs only while visible, preloads the next photo */
 (function () {
+  var box = document.querySelector('.slideshow');
   var slides = document.querySelectorAll('.slide');
   var dotsBox = document.getElementById('dots');
-  var index = 0, timer;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var index = 0, timer = null, inView = true;
 
   slides.forEach(function (_, i) {
     var d = document.createElement('button');
     d.type = 'button';
     d.className = 'dot';
     d.setAttribute('aria-label', 'Show photo ' + (i + 1));
-    d.addEventListener('click', function () { show(i); restart(); });
+    d.addEventListener('click', function () { show(i); play(); });
     dotsBox.appendChild(d);
   });
   var dots = dotsBox.children;
 
+  function warm(i) {
+    var img = slides[(i + slides.length) % slides.length].querySelector('img');
+    if (img && img.loading === 'lazy') img.loading = 'eager';
+  }
   function show(n) {
     index = (n + slides.length) % slides.length;
     slides.forEach(function (s, i) { s.classList.toggle('show', i === index); });
     Array.prototype.forEach.call(dots, function (d, i) { d.classList.toggle('active', i === index); });
+    warm(index + 1);
   }
-  function restart() { clearInterval(timer); timer = setInterval(function () { show(index + 1); }, 5000); }
+  function stop() { clearInterval(timer); timer = null; }
+  function play() {
+    stop();
+    if (reduce || !inView || document.hidden) return;
+    timer = setInterval(function () { show(index + 1); }, 5000);
+  }
 
-  document.querySelector('.prev').addEventListener('click', function () { show(index - 1); restart(); });
-  document.querySelector('.next').addEventListener('click', function () { show(index + 1); restart(); });
+  document.querySelector('.prev').addEventListener('click', function () { show(index - 1); play(); });
+  document.querySelector('.next').addEventListener('click', function () { show(index + 1); play(); });
+  document.addEventListener('visibilitychange', play);
 
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; play(); }).observe(box);
+  }
   show(0);
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) restart();
+  play();
 })();
 
+/* Feature rows: slide in once when scrolled into view */
+(function () {
+  var rows = document.querySelectorAll('.feature');
+  if (!('IntersectionObserver' in window)) { rows.forEach(function (r) { r.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  rows.forEach(function (r) { io.observe(r); });
+})();
+
+/* Suggest-our-school dialog */
 (function () {
   var dlg = document.getElementById('suggestDialog');
   var openBtn = document.getElementById('suggestBtn');
@@ -518,15 +541,6 @@ dialog.suggest::backdrop { background: rgba(13,13,13,.7); }
   openBtn.addEventListener('click', function () { dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', ''); });
   document.getElementById('suggestClose').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-})();
-
-(function () {
-  var rows = document.querySelectorAll('.feature');
-  if (!('IntersectionObserver' in window)) { rows.forEach(function (r) { r.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.2 });
-  rows.forEach(function (r) { io.observe(r); });
 })();
 </script>
 
