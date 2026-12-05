@@ -1,0 +1,12 @@
+# robots.txt for https://jdvmlambhua.in
+User-agent: *
+Allow: /
+
+# Let Google index photos
+User-agent: Googlebot-Image
+Allow: /
+
+# Private pages (student portal, payment, admission form) are kept out of search
+# with a "noindex" tag inside each page, so they are not blocked here.
+
+Sitemap: https://jdvmlambhua.in/sitemap.xml
