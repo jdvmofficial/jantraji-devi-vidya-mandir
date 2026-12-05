@@ -132,28 +132,48 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 }
 .nav-version:hover, .nav-version:focus-visible { opacity: 1; text-decoration: underline; }
 
-/* ===== HERO ===== */
+/* ===== HERO (photo slideshow background) ===== */
 .hero {
-  background:
-    radial-gradient(circle at 85% 20%, rgba(92,200,255,.35), transparent 45%),
-    linear-gradient(135deg, var(--black) 0%, #10264f 60%, var(--blue) 100%);
+  position: relative; overflow: hidden; isolation: isolate;
+  background: var(--black);
   color: var(--white);
-  padding: 56px 20px 70px;
+  padding: 72px 20px 84px;
+  min-height: 460px; display: flex; align-items: center;
+}
+.hero-slides { position: absolute; inset: 0; z-index: -2; }
+.hero-slide {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 30%;
+  opacity: 0; transform: scale(1.06);
+  transition: opacity 1.4s ease, transform 7s linear;
+}
+.hero-slide.active { opacity: 1; transform: scale(1); }
+/* dark overlay so white text stays readable on any photo */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(13,13,13,.55) 0%, rgba(13,13,13,.45) 40%, rgba(13,13,13,.78) 100%),
+    linear-gradient(135deg, rgba(16,38,79,.45), rgba(21,87,214,.15));
 }
 .hero-inner {
-  max-width: 1100px; margin: 0 auto;
+  width: 100%; max-width: 1100px; margin: 0 auto;
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px;
 }
 .hero img.logo {
-  width: 130px; height: auto; background: var(--white);
-  border-radius: 50%; padding: 8px;
+  width: 130px; height: 130px; aspect-ratio: 1 / 1; object-fit: contain;
+  background: var(--white); border-radius: 50%; padding: 8px;
   border: 4px solid var(--orange);
+  box-shadow: 0 6px 24px rgba(0,0,0,.45);
 }
 .hero h1 {
   margin: 0; font-size: clamp(28px, 6vw, 54px); line-height: 1.1; font-weight: 700;
-  text-transform: uppercase;
+  text-transform: uppercase; color: var(--white);
+  text-shadow: 0 2px 4px rgba(0,0,0,.6), 0 4px 22px rgba(0,0,0,.55);
 }
-.hero p { margin: 0; max-width: 560px; font-size: clamp(15px, 2.4vw, 18px); color: #d5e6f7; }
+.hero p {
+  margin: 0; max-width: 560px; font-size: clamp(15px, 2.4vw, 18px); font-weight: 500;
+  color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 2px 14px rgba(0,0,0,.6);
+}
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .btn {
   display: inline-block; text-decoration: none; font-weight: 600;
@@ -162,8 +182,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .btn:hover { transform: translateY(-2px); }
 .btn-red { background: var(--red); color: var(--white); }
 .btn-red:hover { background: #c42a1b; }
-.btn-ghost { border: 2px solid var(--sky); color: var(--sky); }
-.btn-ghost:hover { background: var(--sky); color: var(--black); }
+.btn-ghost {
+  border: 2px solid var(--white); color: var(--white);
+  background: rgba(13,13,13,.35); backdrop-filter: blur(4px);
+}
+.btn-ghost:hover { background: var(--white); color: var(--black); }
 .btn-line { border: 2px solid var(--black); color: var(--black); }
 .btn-line:hover { background: var(--black); color: var(--white); }
 
@@ -374,8 +397,8 @@ html.nav-open { overflow: hidden; }
 @media (max-width: 768px) {
   .nav-links { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
   .nav-links a { font-size: 12px; padding: 9px 4px; text-align: center; }
-  .hero { padding: 40px 20px 52px; }
-  .hero img.logo { width: 104px; }
+  .hero { padding: 48px 20px 60px; min-height: 420px; }
+  .hero img.logo { width: 104px; height: 104px; }
   .highlights { padding-top: 30px; }
   .feature-text p { font-size: 16px; }
 }
@@ -384,6 +407,7 @@ html.nav-open { overflow: hidden; }
   .hire-star, .hire-star::before { animation: none; will-change: auto; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
+  .hero-slide { transition: opacity .01s; transform: none !important; }
   .js .feature .feature-media, .js .feature .feature-text { opacity: 1; transform: none !important; transition: none; }
 }
 </style>
@@ -441,6 +465,19 @@ html.nav-open { overflow: hidden; }
 </nav>
 
 <header class="hero">
+  <div class="hero-slides" aria-hidden="true">
+    <img class="hero-slide active" src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/WhatsApp%20Image%202025-11-24%20at%206.54.11%20PM.jpeg" alt="" fetchpriority="high" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0036.jpg" alt="" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0040.jpg" alt="" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0041.jpg" alt="" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/WhatsApp%20Image%202025-11-24%20at%203.47.15%20PM.jpeg" alt="" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0039.jpg" alt="" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0034.jpg" alt="" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/Jdvm/IMG-20251124-WA0033.jpg" alt="" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/IMG-20251124-WA0027.jpg" alt="" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/IMG-20251124-WA0025.jpg" alt="" decoding="async">
+    <img class="hero-slide" data-src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/IMG-20251124-WA0022.jpg" alt="" decoding="async">
+  </div>
   <div class="hero-inner">
     <img class="logo" src="https://raw.githubusercontent.com/jdvmofficial/jantraji-devi-vidya-mandir/main/logo.png" alt="Jantraji Devi Vidya Mandir logo" width="130" height="130" fetchpriority="high" decoding="async">
     <h1>Jantraji Devi Vidya Mandir</h1>
@@ -575,13 +612,17 @@ html.nav-open { overflow: hidden; }
   </div>
 </dialog>
 
+<a class="hire-star" id="hireStar" href="./vacancies.html" aria-label="We are hiring a Teacher. Apply by 25 December. Open the vacancy page.">
+  <b>We are hiring</b>
+  <small>Click to apply</small>
+</a>
+
 <script>
 /* The hiring star disappears after the last date. To extend the deadline, change the date on the next line. */
 (function () {
   var APPLY_DEADLINE = '2026-12-25T23:59:59+05:30';
-  if (new Date() > new Date(APPLY_DEADLINE)) {
-    document.getElementById('hireStar').hidden = true;
-  }
+  var star = document.getElementById('hireStar');
+  if (star && new Date() > new Date(APPLY_DEADLINE)) star.hidden = true;
 })();
 </script>
 
@@ -617,6 +658,34 @@ html.nav-open { overflow: hidden; }
   scrim.addEventListener('click', closeMenu);
   drawer.addEventListener('click', function (e) { if (e.target.closest('a')) { drawer.classList.remove('open'); scrim.classList.remove('show'); root.classList.remove('nav-open'); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) closeMenu(); });
+})();
+
+/* Hero background slideshow: loads photos after page load, pauses when hidden */
+(function () {
+  var slides = document.querySelectorAll('.hero-slide');
+  if (slides.length < 2) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0, timer = null;
+
+  function load() {
+    slides.forEach(function (s) { if (s.dataset.src) { s.src = s.dataset.src; s.removeAttribute('data-src'); } });
+  }
+  if (document.readyState === 'complete') load(); else window.addEventListener('load', load);
+
+  function next() {
+    var n = (i + 1) % slides.length;
+    if (!slides[n].complete || !slides[n].naturalWidth) return; // wait until it has loaded
+    slides[i].classList.remove('active');
+    slides[n].classList.add('active');
+    i = n;
+  }
+  function play() {
+    clearInterval(timer); timer = null;
+    if (reduce || document.hidden) return;
+    timer = setInterval(next, 5000);
+  }
+  document.addEventListener('visibilitychange', play);
+  play();
 })();
 
 /* Slideshow: runs only while visible, preloads the next photo */
@@ -712,11 +781,6 @@ html.nav-open { overflow: hidden; }
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 </script>
-
-<a class="hire-star" id="hireStar" href="./vacancies.html" aria-label="We are hiring a Teacher. Apply by 25 December. Open the vacancy page.">
-  <b>We are hiring</b>
-  <small>Click to apply</small>
-</a>
 
 </body>
 </html>
