@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Application | J.D.V.M. Lambhua</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f3f8fd;color:#1b1b1f}
+header{background:#0d0d0d;color:#fff;padding:16px;text-align:center}header a{color:#5cc8ff}
+main{max-width:680px;margin:auto;padding:16px}fieldset{background:#fff;border:1px solid #d5e2f0;border-radius:10px;margin:0 0 16px;padding:16px}
+legend{font-weight:700;color:#1557d6}label{display:block;margin-bottom:12px;font-size:15px}label.c{display:flex;gap:8px}
+input,select{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;border:1px solid #b8c7d9;border-radius:6px}
+.c input{width:auto}fieldset.opt{border:0;border-left:3px solid #1557d6;margin:0 0 12px;padding:0 0 0 12px}button{width:100%;padding:14px;border:0;border-radius:8px;background:#ff7a00;font:700 17px system-ui;cursor:pointer}
+#msg{font-weight:600;text-align:center}
+#gate{position:fixed;inset:0;z-index:9;background:#f3f8fd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;font-weight:600}
+#gate[hidden],#retry[hidden],#timer[hidden]{display:none}#retry{width:auto;padding:12px 28px}
+.spin{width:56px;height:56px;border:6px solid #d5e2f0;border-top-color:#1557d6;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+#timer{position:sticky;top:0;z-index:5;background:#ffd400;text-align:center;padding:8px;font-weight:700}
+</style></head><body>
+<header><img src="./logo-sm.png" alt="J.D.V.M. logo" width="80" height="80" style="object-fit:contain"><h1>Teacher Application Form</h1>Jantraji Devi Vidya Mandir, Lambhua · Last date: 30 January 2027<br><a href="./vacancies.html">Back to vacancy</a></header>
+<div id="gate"><div class="spin" id="spin"></div><p id="gateText" role="status">Connecting to database…</p><button type="button" id="retry" hidden>Try again</button></div>
+<div id="timer" hidden></div>
+<main><form id="f">
+<fieldset><legend>Contact information</legend>
+<label>Full name<input name="name" type="text" required ></label>
+<label>Father’s / husband’s name<input name="father" type="text" required ></label>
+<label>Date of birth<input name="dob" type="date" required ></label>
+<label>Gender<select name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+<label>Mobile number<input name="mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" title="10-digit mobile number"></label>
+<label>Email <i>(optional)</i><input name="email" type="email" ></label>
+<label>Full address<input name="address" type="text" required ></label>
+<label>Distance from the school (km)<input name="distance" type="number" required min="0" step="0.1"></label>
+</fieldset>
+<fieldset><legend>Post</legend>
+<label>Subject you want to teach<select name="subject" required><option value="">Select</option><option>English</option><option>Mathematics</option><option>Science</option></select></label>
+<label>Classes<select name="classes" required><option value="">Select</option><option>Class 5</option><option>Classes 6 to 8</option><option>Classes 5 to 8</option></select></label>
+</fieldset>
+<fieldset><legend>School education</legend>
+<label>Class 10 passing year<input name="y10" type="number" required min="1970" max="2027"></label>
+<label>Class 10 percentage<input name="p10" type="number" required min="0" max="100" step="0.01"></label>
+<label>Class 12 stream<select name="s12" required><option value="">Select</option><option>Arts</option><option>Science</option><option>Commerce</option><option>Other</option></select></label>
+<label>Class 12 percentage<input name="p12" type="number" required min="0" max="100" step="0.01"></label>
+</fieldset>
+<fieldset><legend>Graduation</legend>
+<label>Degree<select name="ug" required><option value="">Select</option><option>B.A.</option><option>B.Sc.</option><option>B.Com.</option><option>B.Tech / B.E.</option><option>BCA</option><option>Other</option></select></label>
+<label>Stream<select name="ug_stream" required><option value="">Select</option><option>Arts</option><option>Science</option><option>Commerce</option><option>Other</option></select></label>
+<label>Main subjects<input name="ug_subjects" type="text" required ></label>
+<label>Passing year<input name="ug_year" type="number" required min="1970" max="2027"></label>
+<label>Percentage<input name="ug_pct" type="number" required min="0" max="100" step="0.01"></label>
+</fieldset>
+<fieldset><legend>Post graduation <i>(if any)</i></legend>
+<label class="c"><input type="checkbox" data-open="pgBox">I have done post graduation</label>
+<fieldset class="opt" id="pgBox" disabled hidden>
+<label>Degree<select name="pg" required><option value="">Select</option><option>M.A.</option><option>M.Sc.</option><option>M.Com.</option><option>Other</option></select></label>
+<label>Stream / subject <i>(optional)</i><input name="pg_stream" type="text" ></label>
+<label>Passing year <i>(optional)</i><input name="pg_year" type="number" min="1970" max="2027"></label>
+<label>Percentage <i>(optional)</i><input name="pg_pct" type="number" min="0" max="100" step="0.01"></label>
+</fieldset>
+</fieldset>
+<fieldset><legend>Teacher training <i>(if any)</i></legend>
+<label class="c"><input type="checkbox" data-open="trBox">I have done, or am doing, teacher training (B.Ed, D.El.Ed etc.)</label>
+<fieldset class="opt" id="trBox" disabled hidden>
+<label>Training qualification<select name="training" required><option value="">Select</option><option>B.Ed</option><option>D.El.Ed / BTC</option><option>B.El.Ed</option><option>B.A.B.Ed / B.Sc.B.Ed</option><option>Currently studying</option></select></label>
+<label>Passing year <i>(optional)</i><input name="training_year" type="number" min="1970" max="2028"></label>
+</fieldset>
+</fieldset>
+<fieldset><legend>Eligibility tests <i>(tick only the ones you have taken)</i></legend>
+<label class="c"><input type="checkbox" data-open="uptet1Box">UPTET Paper 1 (Classes 1 to 5)</label>
+<fieldset class="opt" id="uptet1Box" disabled hidden>
+<label>Status<select name="uptet1" required><option value="">Select</option><option>Passed</option><option>Appeared, result awaited</option></select></label>
+<label>Year and marks <i>(optional)</i><input name="uptet1_info" type="text" ></label>
+</fieldset>
+<label class="c"><input type="checkbox" data-open="uptet2Box">UPTET Paper 2 (Classes 6 to 8)</label>
+<fieldset class="opt" id="uptet2Box" disabled hidden>
+<label>Status<select name="uptet2" required><option value="">Select</option><option>Passed</option><option>Appeared, result awaited</option></select></label>
+<label>Year and marks <i>(optional)</i><input name="uptet2_info" type="text" ></label>
+</fieldset>
+<label class="c"><input type="checkbox" data-open="ctet1Box">CTET Paper 1 (Classes 1 to 5)</label>
+<fieldset class="opt" id="ctet1Box" disabled hidden>
+<label>Status<select name="ctet1" required><option value="">Select</option><option>Passed</option><option>Appeared, result awaited</option></select></label>
+<label>Year and marks <i>(optional)</i><input name="ctet1_info" type="text" ></label>
+</fieldset>
+<label class="c"><input type="checkbox" data-open="ctet2Box">CTET Paper 2 (Classes 6 to 8)</label>
+<fieldset class="opt" id="ctet2Box" disabled hidden>
+<label>Status<select name="ctet2" required><option value="">Select</option><option>Passed</option><option>Appeared, result awaited</option></select></label>
+<label>Year and marks <i>(optional)</i><input name="ctet2_info" type="text" ></label>
+</fieldset>
+<label class="c"><input type="checkbox" data-open="supertetBox">Super TET</label>
+<fieldset class="opt" id="supertetBox" disabled hidden>
+<label>Status<select name="supertet" required><option value="">Select</option><option>Passed</option><option>Appeared, result awaited</option></select></label>
+<label>Year and marks <i>(optional)</i><input name="supertet_info" type="text" ></label>
+</fieldset>
+</fieldset>
+<fieldset><legend>Experience <i>(if any)</i></legend>
+<label class="c"><input type="checkbox" data-open="exBox">I have teaching experience</label>
+<fieldset class="opt" id="exBox" disabled hidden>
+<label>Teaching experience (years)<input name="experience" type="number" required min="0" max="50" step="0.5"></label>
+<label>Current or last school <i>(optional)</i><input name="last_school" type="text" ></label>
+</fieldset>
+</fieldset>
+<label class="c"><input type="checkbox" name="consent" value="Yes" required>The information is correct, and the school may use it for recruitment.</label>
+<button>Submit application</button><p id="msg" role="status"></p></form></main>
+<script>
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyvEULV4JRHultSRvqARhQTkROjNVLAEA5bSLFGs-f9yEmkgbCoxezERn96-K6RvDPO/exec'; /* paste your Apps Script web app URL between the quotes */
+var f = document.getElementById('f'), msg = document.getElementById('msg'), b = f.querySelector('button');
+if (new Date() > new Date('2027-01-30T23:59:59+05:30')) { f.innerHTML = '<p>Applications are now closed.</p>'; }
+function sync() {
+  f.querySelectorAll('[data-open]').forEach(function (c) {
+    var box = document.getElementById(c.dataset.open);
+    box.disabled = box.hidden = !c.checked;
+  });
+}
+f.addEventListener('change', sync);
+f.addEventListener('reset', function () { setTimeout(sync); });
+sync();
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (Date.now() >= endAt) { expire(); return; }
+  if (!SCRIPT_URL) { msg.textContent = 'This form is not connected yet. Nothing was sent.'; return; }
+  b.disabled = true; msg.textContent = 'Sending…';
+  fetch(SCRIPT_URL, { method: 'POST', body: new URLSearchParams(new FormData(f)) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (!d.ok) throw 0; clearInterval(tick); document.getElementById('timer').hidden = true; f.reset(); msg.textContent = 'Your application has been submitted.'; })
+    .catch(function () { msg.textContent = 'Could not confirm submission. Please try again or call the school.'; })
+    .then(function () { b.disabled = false; });
+});
+var gate = document.getElementById('gate'), retry = document.getElementById('retry'), tick, endAt = 0;
+function show(text, spinning, button) {
+  gate.hidden = false;
+  document.getElementById('gateText').textContent = text;
+  document.getElementById('spin').hidden = !spinning;
+  retry.hidden = !button;
+  retry.textContent = button || '';
+}
+function expire() {
+  clearInterval(tick);
+  show('Your 10 minutes are over. Please start again.', false, 'Start again');
+}
+function startTimer() {
+  var el = document.getElementById('timer');
+  endAt = Date.now() + 10 * 60 * 1000;
+  function draw() {
+    var s = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+    el.textContent = 'Time left: ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2);
+    if (!s && !b.disabled) expire();
+  }
+  el.hidden = false; draw(); tick = setInterval(draw, 1000);
+}
+function connect() {
+  show('Connecting to database…', true);
+  var stop = new AbortController(), wait = setTimeout(function () { stop.abort(); }, 15000);
+  (SCRIPT_URL ? fetch(SCRIPT_URL, { signal: stop.signal, cache: 'no-store' }) : Promise.reject())
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (!d.ok) throw 0; gate.hidden = true; startTimer(); })
+    .catch(function () { show('Could not connect to the database. Please try again later.', false, 'Try again'); })
+    .then(function () { clearTimeout(wait); });
+}
+retry.addEventListener('click', function () { if (endAt) location.reload(); else connect(); });
+if (new Date() > new Date('2027-01-30T23:59:59+05:30')) gate.hidden = true; else connect();
+</script></body></html>
